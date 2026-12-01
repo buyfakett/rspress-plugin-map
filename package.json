@@ -1,6 +1,6 @@
 {
   "name": "rspress-plugin-map",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Rspress plugin for embedding interactive maps",
   "packageManager": "pnpm@12.25.1",
   "main": "dist/index.js",
