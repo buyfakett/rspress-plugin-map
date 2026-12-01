@@ -74,9 +74,9 @@ export const RspressMap: React.FC<RspressMapProps> = (props) => {
 
         const initLeaflet = async () => {
             try {
-                loadCss('//unpkg.com/hexo-tag-map/lib/leaflet@1.7.1.css');
-                await loadScript('//unpkg.com/hexo-tag-map/lib/leaflet@1.7.1.js');
-                await loadScript('//unpkg.com/hexo-tag-map/lib/leaflet.ChineseTmsProviders@1.0.4.js');
+                loadCss('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+                await loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
+                await loadScript('https://unpkg.com/leaflet.chinatmsproviders@3.0.6/src/leaflet.ChineseTmsProviders.js');
                 setIsLoaded(true);
             } catch (error) {
                 console.error('Failed to load map scripts:', error);
@@ -147,7 +147,7 @@ export const RspressMap: React.FC<RspressMapProps> = (props) => {
             if (type === 'google') defaultLayer = googleNormal;
             else if (type === 'hybrid') defaultLayer = imageGaode;
             else if (type === 'geoq') defaultLayer = geoqNormal;
-            else if (type === 'baidu') defaultLayer = geoqNormal; // Fallback since Baidu uses different coords traditionally, mapping it to GeoQ or Gaode is safer for standard WGS84 coords
+            else if (type === 'baidu') defaultLayer = geoqNormal; // Baidu requires a different CRS, so this alias uses GeoQ.
         }
 
         const map = L.map(mapRef.current, {

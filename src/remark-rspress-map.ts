@@ -6,7 +6,9 @@ import { visit } from 'unist-util-visit';
  * Remark plugin to transform <rspress-map> HTML tags to MDX JSX components
  * This runs before rehype, so we can transform HTML elements in markdown
  */
-export const remarkRspressMap: Plugin<[], Root> = () => {
+export const remarkRspressMap: Plugin<[logMdxMatch?: (message: string) => void], Root> = (
+  logMdxMatch = message => console.log(message)
+) => {
   return (tree: Root) => {
     visit(tree, ['html', 'mdxJsxFlowElement', 'mdxJsxTextElement'], (node: any, index?: number, parent?: any) => {
       // Handle HTML nodes
@@ -60,7 +62,7 @@ export const remarkRspressMap: Plugin<[], Root> = () => {
       }
       // Handle natively parsed MDX JSX elements
       else if ((node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') && node.name === 'rspress-map') {
-        console.log('[remarkRspressMap] Matched mdx tag, transforming name to RspressMap...');
+        logMdxMatch('[remarkRspressMap] Matched mdx tag, transforming name to RspressMap...');
         // Change the element name to match the exported React component
         node.name = 'RspressMap';
 

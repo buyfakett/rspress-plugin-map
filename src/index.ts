@@ -15,8 +15,15 @@ export interface MapPluginOptions {
  * Rspress plugin for embedding interactive maps
  */
 export function pluginMap(options: MapPluginOptions = {}): RspressPlugin {
+  // A build can create separate remark processors for different pages.
+  let hasLoggedMdxMatch = false;
+
   return {
     name: 'rspress-plugin-map',
+
+    beforeBuild() {
+      hasLoggedMdxMatch = false;
+    },
 
     // Register the RspressMap component as a global component available in MDX
     markdown: {
@@ -24,7 +31,14 @@ export function pluginMap(options: MapPluginOptions = {}): RspressPlugin {
         path.join(__dirname, 'components', 'RspressMap.js')
       ],
       // Use remark plugin to transform <rspress-map> HTML tags to MDX JSX components
-      remarkPlugins: [remarkRspressMap as any],
+      remarkPlugins: [
+        [remarkRspressMap, (message: string) => {
+          if (!hasLoggedMdxMatch) {
+            hasLoggedMdxMatch = true;
+            console.log(message);
+          }
+        }]
+      ],
       // Also use rehype plugin as fallback for any remaining HTML elements
       rehypePlugins: [rehypeRspressMap as any]
     },
